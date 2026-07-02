@@ -1,0 +1,101 @@
+{% extends 'layouts/erp.html.twig' %}
+
+{% block title_page %}
+    {{ marque.nom }}
+{% endblock %}
+
+{% block page_title %}
+    Fiche marque
+{% endblock %}
+
+{% block erp_body %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <h4>{{ marque.nom }}</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+
+                    <th>Nom</th>
+
+                    <td>{{ marque.nom }}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Description</th>
+
+                    <td>{{ marque.description ?: '-' }}</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Actif</th>
+
+                    <td>
+
+                        {% if marque.actif %}
+
+                            <span class="badge bg-success">
+
+                            Oui
+
+                        </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+
+                            Non
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Nombre de modèles</th>
+
+                    <td>{{ marque.modeles|length }}</td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="card-footer">
+
+            <a href="{{ path('erp_marque_edit',{id:marque.id}) }}"
+               class="btn btn-warning">
+
+                Modifier
+
+            </a>
+
+            <a href="{{ path('erp_marque_index') }}"
+               class="btn btn-secondary">
+
+                Retour
+
+            </a>
+
+        </div>
+
+    </div>
+
+{% endblock %}

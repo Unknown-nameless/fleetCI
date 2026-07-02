@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            {% block title %}FleetManagementCI{% endblock %}
+
+        </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        {% include 'partials/head.html.twig' %}
+
+        {% block stylesheets %}
+            {{ importmap('app') }}
+        {% endblock %}
+    </head>
+    <body class="hold-transition sidebar-mini layout-fixed">
+        {% block body %}{% endblock %}
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

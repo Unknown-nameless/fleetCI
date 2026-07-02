@@ -1,0 +1,342 @@
+{% extends 'layouts/erp.html.twig' %}
+
+{% block title_page %}
+    {{ vehicule.immatriculation }}
+{% endblock %}
+
+{% block page_title %}
+    Fiche véhicule
+{% endblock %}
+
+{% block body %}
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        {% if vehicule.photo %}
+
+                            <img src="{{ asset('uploads/vehicules/' ~ vehicule.photo) }}"
+                                 class="img-fluid rounded shadow mb-3"
+                                 style="max-height:250px">
+
+                        {% else %}
+
+                            <img src="{{ asset('images/no-car.png') }}"
+                                 class="img-fluid rounded shadow mb-3"
+                                 style="max-height:250px">
+
+                        {% endif %}
+
+                        <h3>{{ vehicule.immatriculation }}</h3>
+
+                        <h5>{{ vehicule.modele.marque.nom }}</h5>
+
+                        <h6>{{ vehicule.modele.nom }}</h6>
+
+                        <span class="badge bg-success">
+
+                        {{ vehicule.statut.value }}
+
+                    </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header">
+
+                        Informations générales
+
+                    </div>
+
+                    <table class="table mb-0">
+
+                        <tr>
+                            <th>Immatriculation</th>
+                            <td>{{ vehicule.immatriculation }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Marque</th>
+                            <td>{{ vehicule.modele.marque.nom }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Modèle</th>
+                            <td>{{ vehicule.modele.nom }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Couleur</th>
+                            <td>{{ vehicule.couleur }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Numéro châssis</th>
+                            <td>{{ vehicule.numeroChassis }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Numéro moteur</th>
+                            <td>{{ vehicule.numeroMoteur }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Kilométrage</th>
+                            <td>{{ vehicule.kilometrage|number_format(0,'',' ') }} km</td>
+                        </tr>
+
+                        <tr>
+                            <th>Date acquisition</th>
+                            <td>{{ vehicule.dateAcquisition|date('d/m/Y') }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header">
+
+                        Informations financières
+
+                    </div>
+
+                    <table class="table mb-0">
+
+                        <tr>
+
+                            <th>Prix achat</th>
+
+                            <td>
+
+                                {{ vehicule.prixAchat|number_format(0,'',' ') }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Tarif / Jour</th>
+
+                            <td>
+
+                                {{ vehicule.tarifJour|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Tarif / Semaine</th>
+
+                            <td>
+
+                                {{ vehicule.tarifSemaine|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Tarif / Mois</th>
+
+                            <td>
+
+                                {{ vehicule.tarifMois|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Caution</th>
+
+                            <td>
+
+                                {{ vehicule.caution|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header">
+
+                        Statistiques
+
+                    </div>
+
+                    <table class="table mb-0">
+
+                        <tr>
+
+                            <th>Locations</th>
+
+                            <td>{{ vehicule.nombreLocations }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>CA</th>
+
+                            <td>
+
+                                {{ vehicule.chiffreAffaires|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Dépenses</th>
+
+                            <td>
+
+                                {{ vehicule.totalDepenses|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Bénéfice</th>
+
+                            <td>
+
+                                {{ vehicule.benefice|number_format }}
+
+                                FCFA
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Rentabilité</th>
+
+                            <td>
+
+                                {{ vehicule.rentabilite }}
+
+                                %
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Âge</th>
+
+                            <td>
+
+                                {{ vehicule.age }}
+
+                                an(s)
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="text-end">
+
+            <a href="{{ path('erp_vehicule_edit',{id:vehicule.id}) }}"
+               class="btn btn-warning">
+
+                Modifier
+
+            </a>
+
+            <form method="post"
+                  action="{{ path('erp_vehicule_delete', {id: vehicule.id}) }}"
+                  style="display:inline"
+                  onsubmit="return confirm('Supprimer ce véhicule ?');">
+
+                <input type="hidden"
+                       name="_token"
+                       value="{{ csrf_token('delete' ~ vehicule.id) }}">
+
+                <button class="btn btn-danger">
+                    Supprimer
+                </button>
+
+            </form>
+
+            <a href="{{ path('erp_vehicule_index') }}"
+               class="btn btn-secondary">
+
+                Retour
+
+            </a>
+
+        </div>
+
+    </div>
+
+{% endblock %}

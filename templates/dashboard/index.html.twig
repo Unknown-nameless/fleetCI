@@ -1,0 +1,118 @@
+{% extends '../layouts' %}
+{% block title %}
+
+    Dashboard
+
+{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid">
+
+        <h1 class="mb-4">
+
+            Tableau de bord
+
+        </h1>
+
+        <div class="row">
+
+            <div class="col-lg-3">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h2>
+
+                            {{ statistics.vehicules }}
+
+                        </h2>
+
+                        <p>
+
+                            Véhicules
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h2>
+
+                            {{ statistics.chauffeurs }}
+
+                        </h2>
+
+                        <p>
+
+                            Chauffeurs
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h2>
+
+                            {{ statistics.clients }}
+
+                        </h2>
+
+                        <p>
+
+                            Clients
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h2>
+
+                            {{ statistics.contrats }}
+
+                        </h2>
+
+                        <p>
+                            Contrats
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

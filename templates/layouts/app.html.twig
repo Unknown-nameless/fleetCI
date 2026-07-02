@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <div class="wrapper">
+
+        {% include 'partials/navbar.html.twig' %}
+
+        <div class="container-fluid">
+
+            <div class="row">
+
+                <div class="col-lg-2 p-0">
+
+                    {% include 'partials/sidebar.html.twig' %}
+
+                </div>
+
+                <div class="col-lg-10">
+
+                    {% include 'partials/breadcrumb.html.twig' %}
+
+                    {% include 'partials/flash.html.twig' %}
+
+                    {% block content %}
+
+                    {% endblock %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% include 'partials/footer.html.twig' %}
+
+    </div>
+
+{% endblock %}

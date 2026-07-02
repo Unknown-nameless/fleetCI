@@ -1,0 +1,104 @@
+{% extends 'layouts/erp.html.twig' %}
+
+{% block title_page %}
+    {{ modele.nom }}
+{% endblock %}
+
+{% block page_title %}
+    Fiche modèle
+{% endblock %}
+
+{% block erp_body %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <h4>{{ modele.marque.nom }} - {{ modele.nom }}</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+                    <th>Marque</th>
+                    <td>{{ modele.marque.nom }}</td>
+                </tr>
+
+                <tr>
+                    <th>Nom</th>
+                    <td>{{ modele.nom }}</td>
+                </tr>
+
+                <tr>
+                    <th>Catégorie</th>
+                    <td>{{ modele.categorie.value }}</td>
+                </tr>
+
+                <tr>
+                    <th>Carburant</th>
+                    <td>{{ modele.carburant.value }}</td>
+                </tr>
+
+                <tr>
+                    <th>Boîte</th>
+                    <td>{{ modele.boiteVitesse.value }}</td>
+                </tr>
+
+                <tr>
+                    <th>Nombre de places</th>
+                    <td>{{ modele.nombrePlaces }}</td>
+                </tr>
+
+                <tr>
+                    <th>Réservoir</th>
+                    <td>{{ modele.capaciteReservoir }} L</td>
+                </tr>
+
+                <tr>
+                    <th>Consommation</th>
+                    <td>{{ modele.consommationMoyenne }} L / 100 km</td>
+                </tr>
+
+                <tr>
+                    <th>Charge utile</th>
+                    <td>{{ modele.chargeUtile ?: '-' }} kg</td>
+                </tr>
+
+                <tr>
+                    <th>Poids</th>
+                    <td>{{ modele.poids ?: '-' }} kg</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>{{ modele.description ?: '-' }}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="card-footer">
+
+            <a href="{{ path('erp_modele_edit',{id:modele.id}) }}"
+               class="btn btn-warning">
+
+                Modifier
+
+            </a>
+
+            <a href="{{ path('erp_modele_index') }}"
+               class="btn btn-secondary">
+
+                Retour
+
+            </a>
+
+        </div>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'layouts/erp.html.twig' %}
+
+{% block title_page %}
+    Marques
+{% endblock %}
+
+{% block page_title %}
+    Gestion des marques
+{% endblock %}
+
+{% block erp_body %}
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h4>Liste des marques</h4>
+
+        <a href="{{ path('erp_marque_new') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Nouvelle marque
+
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Nom</th>
+
+                    <th>Modèles</th>
+
+                    <th>Actif</th>
+
+                    <th width="180">Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for marque in marques %}
+
+                    <tr>
+
+                        <td>{{ marque.id }}</td>
+
+                        <td>{{ marque.nom }}</td>
+
+                        <td>{{ marque.modeles|length }}</td>
+
+                        <td>
+
+                            {% if marque.actif %}
+
+                                <span class="badge bg-success">
+
+                                Oui
+
+                            </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                Non
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{{ path('erp_marque_show',{id:marque.id}) }}"
+                               class="btn btn-sm btn-info">
+
+                                Voir
+
+                            </a>
+
+                            <a href="{{ path('erp_marque_edit',{id:marque.id}) }}"
+                               class="btn btn-sm btn-warning">
+
+                                Modifier
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5"
+                            class="text-center">
+
+                            Aucune marque.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+
+        {{ knp_pagination_render(marques) }}
+
+    </div>
+
+{% endblock %}

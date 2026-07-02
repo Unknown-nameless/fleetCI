@@ -1,0 +1,107 @@
+<div class="card shadow-sm">
+
+    <div class="card-header">
+
+        Liste des véhicules
+
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+            <tr>
+
+                <th>Immatriculation</th>
+
+                <th>Marque</th>
+
+                <th>Modèle</th>
+
+                <th>Km</th>
+
+                <th>Statut</th>
+
+                <th></th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for vehicule in vehicules %}
+
+                <tr>
+
+                    <td>
+
+                        {{ vehicule.immatriculation }}
+
+                    </td>
+
+                    <td>
+
+                        {{ vehicule.marque.nom }}
+
+                    </td>
+
+                    <td>
+
+                        {{ vehicule.modele.nom }}
+
+                    </td>
+
+                    <td>
+
+                        {{ vehicule.kilometrage|number_format(0,' ',' ') }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-{{ vehicule.statut.badge() }}">
+
+                            {{ vehicule.statut.value }}
+
+                        </span>
+
+                    </td>
+
+                    <td class="text-end">
+
+                        <a
+                            href="{{ path('app_vehicule_show',{id:vehicule.id}) }}"
+                            class="btn btn-sm btn-outline-primary">
+
+                            Voir
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        Aucun véhicule enregistré.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

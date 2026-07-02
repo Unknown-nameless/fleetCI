@@ -1,0 +1,206 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% block title_page %}FleetManagementCI ERP{% endblock %}
+{% endblock %}
+
+{% block body %}
+
+    <div class="wrapper">
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand fw-bold"
+                   href="{{ path('app_dashboard') }}">
+
+                    🚗 FleetManagementCI
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="navbarNav">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        {% if app.user %}
+
+                            <li class="nav-item">
+
+                            <span class="nav-link">
+
+                                Bonjour
+
+                                <strong>
+
+                                    {{ app.user.prenom }}
+
+                                </strong>
+
+                            </span>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                   href="{{ path('app_logout') }}">
+
+                                    Déconnexion
+
+                                </a>
+
+                            </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <div class="container-fluid">
+
+            <div class="row">
+
+                <!-- Sidebar -->
+
+                <aside class="col-md-2 bg-light border-end min-vh-100 p-0">
+
+                    <div class="list-group rounded-0">
+
+                        <a href="{{ path('app_dashboard') }}"
+                           class="list-group-item list-group-item-action">
+
+                            📊 Tableau de bord
+
+                        </a>
+
+                        <a href="{{ path('erp_vehicule_index') }}"
+                           class="list-group-item list-group-item-action">
+
+                            🚗 Véhicules
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            👥 Clients
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            👨‍✈️ Chauffeurs
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            📄 Contrats
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            💳 Paiements
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            💰 Dépenses
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            🛠 Entretiens
+
+                        </a>
+
+                        <a href="#"
+                           class="list-group-item list-group-item-action">
+
+                            ⚙ Paramètres
+
+                        </a>
+
+                    </div>
+
+                </aside>
+
+                <!-- Contenu -->
+
+                <main class="col-md-10">
+
+                    <div class="py-4">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <h2 class="mb-4">
+
+                                {% block page_title %}
+
+                                {% endblock %}
+
+                            </h2>
+
+                        </div>
+
+                        {# Messages Flash #}
+
+                        {% for label, messages in app.flashes %}
+
+                            {% for message in messages %}
+
+                                <div class="alert alert-{{ label }} alert-dismissible fade show">
+
+                                    {{ message }}
+
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert">
+                                    </button>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                        {% block erp_body %}
+
+                        {% endblock %}
+
+                    </div>
+
+                </main>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

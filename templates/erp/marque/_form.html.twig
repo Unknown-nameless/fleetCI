@@ -1,0 +1,52 @@
+{{ form_start(form) }}
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h5 class="mb-0">
+            Informations de la marque
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                {{ form_row(form.nom) }}
+            </div>
+
+            <div class="col-md-12 mb-3">
+                {{ form_row(form.description) }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+                {{ form_row(form.actif) }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer text-end">
+
+        <a href="{{ path('erp_marque_index') }}"
+           class="btn btn-secondary">
+
+            Retour
+
+        </a>
+
+        <button class="btn btn-success">
+
+            <i class="bi bi-check-circle"></i>
+
+            Enregistrer
+
+        </button>
+
+    </div>
+
+</div>
+
+{{ form_end(form) }}

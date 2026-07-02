@@ -1,0 +1,131 @@
+{% extends 'layouts/erp.html.twig' %}
+
+{% block title_page %}
+    Modèles
+{% endblock %}
+
+{% block page_title %}
+    Gestion des modèles
+{% endblock %}
+
+{% block erp_body %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4>Liste des modèles</h4>
+
+        <a href="{{ path('erp_modele_new') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Nouveau modèle
+
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Marque</th>
+                    <th>Modèle</th>
+                    <th>Catégorie</th>
+                    <th>Carburant</th>
+                    <th>Boîte</th>
+                    <th>Places</th>
+                    <th>Actif</th>
+                    <th width="180">Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for modele in modeles %}
+
+                    <tr>
+
+                        <td>{{ modele.id }}</td>
+
+                        <td>{{ modele.marque.nom }}</td>
+
+                        <td>{{ modele.nom }}</td>
+
+                        <td>{{ modele.categorie.value }}</td>
+
+                        <td>{{ modele.carburant.value }}</td>
+
+                        <td>{{ modele.boiteVitesse.value }}</td>
+
+                        <td>{{ modele.nombrePlaces }}</td>
+
+                        <td>
+
+                            {% if modele.actif %}
+                                <span class="badge bg-success">Oui</span>
+                            {% else %}
+                                <span class="badge bg-danger">Non</span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{{ path('erp_modele_show',{id:modele.id}) }}"
+                               class="btn btn-sm btn-info">
+
+                                Voir
+
+                            </a>
+
+                            <a href="{{ path('erp_modele_edit',{id:modele.id}) }}"
+                               class="btn btn-sm btn-warning">
+
+                                Modifier
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="9"
+                            class="text-center">
+
+                            Aucun modèle.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        {{ knp_pagination_render(modeles) }}
+
+    </div>
+
+{% endblock %}

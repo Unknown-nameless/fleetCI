@@ -1,0 +1,102 @@
+{{ form_start(form) }}
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+
+        <h5 class="mb-0">
+            Informations du véhicule
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                {{ form_row(form.immatriculation) }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                {{ form_row(form.modele) }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                {{ form_row(form.numeroChassis) }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                {{ form_row(form.numeroMoteur) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.couleur) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.kilometrage) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.dateAcquisition) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.prixAchat) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.tarifJour) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.tarifSemaine) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.tarifMois) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.caution) }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                {{ form_row(form.statut) }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                {{ form_row(form.photoFile) }}
+            </div>
+
+            <div class="col-md-12 mb-3">
+                {{ form_row(form.observations) }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer text-end">
+
+        <a href="{{ path('erp_vehicule_index') }}"
+           class="btn btn-secondary">
+
+            Annuler
+
+        </a>
+
+        <button class="btn btn-success">
+
+            <i class="bi bi-check-circle"></i>
+
+            Enregistrer
+
+        </button>
+
+    </div>
+
+</div>
+
+{{ form_end(form) }}
